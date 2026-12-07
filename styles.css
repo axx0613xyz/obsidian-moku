@@ -673,6 +673,44 @@
   margin: 4px 0 12px;
 }
 
+/* ------------------------------ 模型列表 ------------------------------- */
+
+.moku-model-list {
+  max-height: 55vh;
+  overflow-y: auto;
+  margin-top: 10px;
+  border: 1px solid var(--moku-line);
+  border-radius: var(--moku-radius);
+}
+
+.moku-model-item {
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  border: none;
+  border-bottom: 1px solid var(--moku-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 13px;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.moku-model-item:last-child {
+  border-bottom: none;
+}
+
+.moku-model-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.moku-model-item.is-current {
+  color: var(--moku-accent);
+  font-weight: 600;
+}
+
 /* ------------------------------ 响应式 ------------------------------- */
 
 @media (max-width: 600px) {
