@@ -1,0 +1,10 @@
+{
+  "id": "moku-library",
+  "name": "墨库",
+  "version": "0.2.0",
+  "minAppVersion": "1.4.0",
+  "description": "AI 辅助的本地文学素材库：词群、风格、意象、灵感四类，输入主题即可展开总览，支持联网检索。",
+  "author": "墨库",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,689 @@
+/* ==================================================================
+   墨库 (moku-library) v2
+   想改外观？在 .obsidian/snippets/ 里新建一个 css 文件，覆盖下面
+   的 --moku-* 变量即可，例如：
+
+   .moku-root {
+     --moku-grid-min: 220px;      /* 每栏更宽 */
+     --moku-card-radius: 2px;     /* 直角卡片 */
+     --moku-accent: #c0392b;      /* 换强调色 */
+     --moku-paper: #f7f3ea;       /* 暖色纸底 */
+   }
+
+   只在某一个库里生效？在词群页 frontmatter 加 cssclass，然后
+   .my-theme .moku-word { ... }
+   ================================================================== */
+
+.moku-root {
+  --moku-radius: var(--radius-m, 8px);
+  --moku-card-radius: 10px;
+  --moku-gap: 8px;
+  --moku-grid-min: 170px;
+  --moku-word-size: 15px;
+  --moku-meaning-size: 12px;
+  --moku-accent: var(--interactive-accent);
+  --moku-paper: var(--background-primary);
+  --moku-card-bg: var(--background-secondary);
+  --moku-line: var(--background-modifier-border);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 48px;
+  min-height: 100%;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ------------------------------ 工具栏 ------------------------------ */
+
+.moku-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  padding: 4px 0 6px;
+  background: var(--moku-paper);
+}
+
+.moku-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--moku-line);
+  border-radius: var(--moku-radius);
+  background: var(--background-modifier-form-field);
+  color: var(--text-normal);
+  font-size: 14px;
+}
+
+.moku-search:focus {
+  outline: none;
+  border-color: var(--moku-accent);
+}
+
+.moku-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.moku-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: var(--moku-radius);
+  background: transparent;
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.moku-icon-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.moku-icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ------------------------------- 标签页 ----------------------------- */
+
+.moku-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--moku-line);
+  padding-bottom: 6px;
+}
+
+.moku-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: var(--moku-radius);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.moku-tab:hover {
+  background: var(--background-modifier-hover);
+}
+
+.moku-tab.is-active {
+  background: var(--moku-accent);
+  color: var(--text-on-accent);
+}
+
+.moku-tab-count {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* -------------------------------- 标签 ------------------------------ */
+
+.moku-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.moku-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--moku-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.moku-chip:hover {
+  border-color: var(--moku-accent);
+  color: var(--text-normal);
+}
+
+/* ------------------------------ 列表项 ------------------------------ */
+
+.moku-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.moku-item {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--moku-line);
+  border-radius: var(--moku-radius);
+  cursor: pointer;
+}
+
+.moku-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.moku-item.is-active {
+  background: var(--background-modifier-hover);
+  box-shadow: inset 2px 0 0 var(--moku-accent);
+}
+
+.moku-item-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.moku-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moku-item-meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.moku-item-snippet {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--text-faint);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.moku-item-tags {
+  margin-top: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.moku-tag {
+  font-size: 11px;
+  color: var(--text-accent);
+  opacity: 0.9;
+}
+
+.moku-badge {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+}
+
+.moku-badge-uncertain {
+  color: var(--text-warning);
+}
+
+/* ------------------------------- 搜索命中 ---------------------------- */
+
+.moku-hit {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--moku-line);
+  cursor: pointer;
+  border-radius: var(--moku-radius);
+}
+
+.moku-hit:hover {
+  background: var(--background-modifier-hover);
+}
+
+.moku-hit-type {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: var(--text-faint);
+  border: 1px solid var(--moku-line);
+  border-radius: 999px;
+  padding: 0 6px;
+}
+
+.moku-hit-title {
+  font-size: 14px;
+  color: var(--text-normal);
+}
+
+.moku-hit-row {
+  font-size: 12px;
+  color: var(--moku-accent);
+}
+
+.moku-search-foot {
+  display: flex;
+  gap: 8px;
+  padding: 10px 2px;
+}
+
+.moku-link-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-accent);
+  font-size: 12px;
+  text-decoration: underline;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+/* ------------------------------ 空状态 ------------------------------- */
+
+.moku-empty {
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.moku-empty p {
+  margin: 0 0 8px;
+}
+
+.moku-empty-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+  line-height: 1.6;
+}
+
+.moku-empty-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.moku-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+  line-height: 1.6;
+  padding: 4px 2px 8px;
+}
+
+/* ------------------------------ 详情面板 ----------------------------- */
+
+.moku-detail {
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid var(--moku-line);
+  border-radius: var(--moku-card-radius);
+  background: var(--moku-card-bg);
+}
+
+.moku-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.moku-detail-title {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-normal);
+}
+
+.moku-detail-sub {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.moku-detail-tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.moku-detail-body {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--moku-line);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.moku-detail-body:empty {
+  display: none;
+}
+
+.moku-detail-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.moku-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--moku-line);
+  border-radius: var(--moku-radius);
+  background: var(--moku-paper);
+  color: var(--text-normal);
+  font-size: 12px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.moku-action-btn:hover {
+  border-color: var(--moku-accent);
+}
+
+.moku-action-icon {
+  display: inline-flex;
+}
+
+.moku-action-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.moku-detail-path {
+  margin-top: 10px;
+  font-size: 10px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------ 词群页 ------------------------------- */
+
+.moku-section {
+  margin-top: 18px;
+}
+
+.moku-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.moku-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--moku-line);
+}
+
+.moku-word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--moku-grid-min), 1fr));
+  gap: 6px;
+}
+
+.moku-word {
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-left: 3px solid var(--moku-line);
+  border-radius: var(--moku-card-radius);
+  background: var(--moku-paper);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.moku-word:hover {
+  border-left-color: var(--moku-accent);
+  background: var(--background-modifier-hover);
+}
+
+.moku-word.is-hit {
+  border-color: var(--moku-accent);
+  background: var(--background-modifier-hover);
+}
+
+.moku-word-text {
+  font-size: var(--moku-word-size);
+  font-weight: 600;
+  color: var(--text-normal);
+  letter-spacing: 1px;
+}
+
+.moku-word-meaning {
+  margin-top: 3px;
+  font-size: var(--moku-meaning-size);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.moku-word-source {
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+/* ------------------------------ 灵感区 ------------------------------- */
+
+.moku-idea-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--moku-line);
+  border-radius: var(--moku-card-radius);
+  background: var(--moku-card-bg);
+}
+
+.moku-idea-box .moku-textarea {
+  width: 100%;
+}
+
+.moku-idea-box button {
+  align-self: flex-end;
+}
+
+.moku-zone-title {
+  margin: 16px 2px 8px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.moku-draft {
+  padding: 10px;
+  border: 1px solid var(--moku-line);
+  border-radius: var(--moku-card-radius);
+  background: var(--moku-paper);
+  margin-bottom: 8px;
+}
+
+.moku-draft-prompt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.moku-draft-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.moku-draft-preview {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.moku-draft-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+/* ------------------------------ 弹窗 -------------------------------- */
+
+.moku-modal {
+  min-width: min(600px, 92vw);
+}
+
+.moku-field-label {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.moku-textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 10px;
+  border: 1px solid var(--moku-line);
+  border-radius: var(--moku-radius);
+  background: var(--background-modifier-form-field);
+  color: var(--text-normal);
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.moku-textarea:focus {
+  outline: none;
+  border-color: var(--moku-accent);
+}
+
+.moku-modal-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--moku-line);
+}
+
+.moku-modal-footer button {
+  padding: 5px 14px;
+}
+
+.moku-pick-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.moku-pick-item {
+  display: flex;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--moku-line);
+}
+
+.moku-pick-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.moku-pick-word {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.moku-pick-meaning {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.moku-pick-source {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.moku-web-list {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.moku-web-item {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--moku-line);
+}
+
+.moku-web-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.moku-web-url {
+  font-size: 11px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moku-web-snippet {
+  margin: 4px 0 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.moku-web-take {
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+.moku-setting-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 4px 0 12px;
+}
+
+/* ------------------------------ 响应式 ------------------------------- */
+
+@media (max-width: 600px) {
+  .moku-root {
+    --moku-grid-min: 140px;
+    --moku-word-size: 14px;
+  }
+  .moku-detail {
+    padding: 10px;
+  }
+  .moku-detail-title {
+    font-size: 18px;
+  }
+}
